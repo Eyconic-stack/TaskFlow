@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TaskFlow | Task Manager</title>
+<link rel="stylesheet" href="TaskFlow.css">
+<script src="TaskFlow.js" defer></script>
+</head>
+<body>
+
+<div class="app-layout">
+
+<aside class="sidebar">
+<div class="brand">
+<div class="brand-icon">T</div>
+<span>Task<span>Flow</span></span>
+</div>
+
+<div class="sidebar-label">WORKSPACE</div>
+
+<nav class="navigation">
+<button class="nav-item active" data-filter="all">
+<span>▦</span> All Tasks
+<span class="nav-count" id="allNavCount">0</span>
+</button>
+
+<button class="nav-item" data-filter="pending">
+<span>◷</span> Pending
+<span class="nav-count" id="pendingNavCount">0</span>
+</button>
+
+<button class="nav-item" data-filter="completed">
+<span>✓</span> Completed
+<span class="nav-count" id="completedNavCount">0</span>
+</button>
+</nav>
+
+<div class="sidebar-bottom">
+<div class="profile-avatar">U</div>
+<div>
+<strong>My Workspace</strong>
+<small>Personal account</small>
+</div>
+</div>
+</aside>
+
+<main class="main-content">
+
+<header class="topbar">
+<div>
+<p class="welcome-text">YOUR WORKSPACE</p>
+<h1>My Tasks</h1>
+</div>
+
+<div class="topbar-date" id="currentDate"></div>
+</header>
+
+<section class="welcome-banner">
+<div>
+<span class="banner-label">STAY PRODUCTIVE</span>
+<h2>Make today count.</h2>
+<p>Organise your work, one task at a time.</p>
+</div>
+<div class="banner-decoration">✦</div>
+</section>
+
+<section class="statistics">
+
+<div class="stat-card">
+<div class="stat-icon purple">▦</div>
+<p>Total Tasks</p>
+<h2 id="totalTasks">0</h2>
+<small>All your tasks</small>
+</div>
+
+<div class="stat-card">
+<div class="stat-icon orange">◷</div>
+<p>Pending</p>
+<h2 id="pendingTasks">0</h2>
+<small>Still to be done</small>
+</div>
+
+<div class="stat-card">
+<div class="stat-icon green">✓</div>
+<p>Completed</p>
+<h2 id="completedTasks">0</h2>
+<small>Successfully finished</small>
+</div>
+
+</section>
+
+<section class="task-section">
+
+<div class="section-heading">
+<div>
+<h2>Task list</h2>
+<p>Manage your daily activities</p>
+</div>
+</div>
+
+<div class="toolbar">
+<div class="search-box">
+<span>⌕</span>
+<input type="search" id="searchInput"
+placeholder="Search tasks...">
+</div>
+
+<button class="add-task-btn" id="addTaskBtn">
++ Add New Task
+</button>
+</div>
+
+<div class="task-filters">
+<button class="filter-btn active" data-filter="all">All</button>
+<button class="filter-btn" data-filter="pending">Pending</button>
+<button class="filter-btn" data-filter="completed">Completed</button>
+</div>
+
+<div class="task-list" id="taskList">
+
+<div class="empty-state">
+<div class="empty-icon">✓</div>
+<h3>No tasks yet</h3>
+<p>Add a task to get your day organised.</p>
+</div>
+
+</div>
+
+</section>
+
+<footer class="footer">
+<p>TaskFlow — Make productivity simple.</p>
+<span>Built with HTML, CSS & JavaScript</span>
+</footer>
+
+</main>
+</div>
+
+<!-- ADD / EDIT TASK MODAL -->
+
+<div class="modal-overlay" id="taskModal">
+
+<div class="modal">
+
+<div class="modal-header">
+<div>
+<h2 id="modalTitle">Create a task</h2>
+<p>Add details about what you need to do.</p>
+</div>
+
+<button class="close-modal" id="closeModalBtn"
+type="button">×</button>
+</div>
+
+<form id="taskForm">
+
+<div class="form-group">
+<label for="taskTitle">Task title</label>
+<input type="text" id="taskTitle"
+placeholder="e.g. Complete project report"
+maxlength="100" required>
+</div>
+
+<div class="form-group">
+<label for="taskDescription">Description</label>
+<textarea id="taskDescription"
+placeholder="Add more details about this task..."
+rows="3"></textarea>
+</div>
+
+<div class="form-row">
+
+<div class="form-group">
+<label for="taskPriority">Priority</label>
+<select id="taskPriority">
+<option value="low">Low</option>
+<option value="medium" selected>Medium</option>
+<option value="high">High</option>
+</select>
+</div>
+
+<div class="form-group">
+<label for="taskDueDate">Due date</label>
+<input type="date" id="taskDueDate">
+</div>
+
+</div>
+
+<p id="formError" class="form-error"></p>
+
+<div class="modal-actions">
+<button type="button" class="cancel-btn"
+id="cancelBtn">Cancel</button>
+
+<button type="submit" class="save-btn"
+id="saveTaskBtn">Save Task</button>
+</div>
+
+</form>
+
+</div>
+</div>
+
+</body>
+</html>
